@@ -3,7 +3,8 @@ import { assertAboutContent, closeAbout, getMessage, openAbout } from './_about.
 
 export const name = 'about.content'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ About, expect, Locator }) => {
+  const api = { About, expect, Locator }
   const dialogContent = await openAbout(api)
 
   try {

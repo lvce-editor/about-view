@@ -10,8 +10,9 @@ export const test: Test = async ({ About, expect, Locator }) => {
   try {
     await About.show()
 
-    const firstDialogContent = Locator('.DialogContent').first()
-    await expect(firstDialogContent).toBeVisible()
+    const dialogContent = Locator('.DialogContent')
+    await expect(dialogContent).toHaveCount(1)
+    await expect(dialogContent).toBeVisible()
   } finally {
     await closeAbout(aboutApi)
   }

@@ -83,4 +83,4 @@ jobs:
         with:
           name: about-screenshots-${{ matrix.os }}
           path: packages/e2e/fixtures/**/*.actual.png
-          if-no-files-found: ignore
+          if-no-files-found: error

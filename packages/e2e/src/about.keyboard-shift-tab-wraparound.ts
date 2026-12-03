@@ -3,6 +3,7 @@ import { closeAbout, getCopyButton, getOkButton, openAbout, waitForFocused } fro
 
 export const name = 'about.keyboard-shift-tab-wraparound'
 
+// Shift+Tab focus wraparound was flaky in CI (#428).
 export const skip = 1
 
 export const test: Test = async ({ About, expect, KeyBoard, Locator }) => {
