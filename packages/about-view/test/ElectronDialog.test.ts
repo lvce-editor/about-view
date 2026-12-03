@@ -3,9 +3,9 @@ import { DialogWorker, RendererWorker } from '@lvce-editor/rpc-registry'
 import * as ElectronDialog from '../src/parts/ElectronDialog/ElectronDialog.ts'
 
 test('showMessageBox - calls RendererWorker.invoke with correct arguments', async () => {
-  const calls: { method: string; args: readonly any[] }[] = []
+  const calls: { method: string; args: readonly unknown[] }[] = []
   DialogWorker.registerMockRpc({
-    'ElectronDialog.showMessageBox'(options: any): number {
+    'ElectronDialog.showMessageBox'(options: unknown): number {
       calls.push({ args: [options], method: 'ElectronDialog.showMessageBox' })
       return 1
     },

@@ -44,7 +44,7 @@ const registerRendererMock = (): ReturnType<typeof RendererWorker.registerMockRp
 
 const registerDialogMock = (buttonIndex: number): ReturnType<typeof DialogWorker.registerMockRpc> => {
   return DialogWorker.registerMockRpc({
-    'ElectronDialog.showMessageBox'(_options: any): number {
+    'ElectronDialog.showMessageBox'(_options: unknown): number {
       return buttonIndex
     },
   })
@@ -69,7 +69,7 @@ test('showAboutElectron - clicks ok button', async () => {
 
   expect(mockDialogRpc.invocations).toEqual([['ElectronDialog.showMessageBox', expectedOptions]])
   expect(mockFileRpc.invocations).toEqual([['FileSystem.readFile', 'config.json']])
-  expect(mockRendererRpc.invocations.some((invocation: readonly any[]) => invocation[0] === 'ClipBoard.writeText')).toBe(false)
+  expect(mockRendererRpc.invocations.some((invocation: readonly unknown[]) => invocation[0] === 'ClipBoard.writeText')).toBe(false)
 })
 
 test('showAboutElectron - clicks copy button', async () => {
@@ -81,7 +81,7 @@ test('showAboutElectron - clicks copy button', async () => {
 
   expect(mockDialogRpc.invocations).toEqual([['ElectronDialog.showMessageBox', expectedOptions]])
   expect(mockFileRpc.invocations).toEqual([['FileSystem.readFile', 'config.json']])
-  expect(mockRendererRpc.invocations.find((invocation: readonly any[]) => invocation[0] === 'ClipBoard.writeText')).toEqual([
+  expect(mockRendererRpc.invocations.find((invocation: readonly unknown[]) => invocation[0] === 'ClipBoard.writeText')).toEqual([
     'ClipBoard.writeText',
     detail,
   ])

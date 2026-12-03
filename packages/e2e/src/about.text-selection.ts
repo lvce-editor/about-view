@@ -5,7 +5,7 @@ export const name = 'about.text-selection'
 
 export const test: Test = async ({ About, expect, Locator }) => {
   await About.show()
-  const dialogContent = Locator('.DialogContent').first()
+  const dialogContent = Locator('.DialogContent')
 
   try {
     // WebKit exposes user-select through the prefixed computed style property.

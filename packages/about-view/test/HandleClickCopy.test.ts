@@ -10,7 +10,7 @@ test('handleClickCopy', async () => {
     productName: 'Test Editor',
     uid: 1,
   }
-  const calls: { method: string; args: readonly any[] }[] = []
+  const calls: { method: string; args: readonly unknown[] }[] = []
   RendererWorker.registerMockRpc({
     'ClipBoard.writeText'(text: string): void {
       calls.push({ args: [text], method: 'ClipBoard.writeText' })
