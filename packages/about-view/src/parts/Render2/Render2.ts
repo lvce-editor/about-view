@@ -1,9 +1,9 @@
 import { ViewletCommand } from '@lvce-editor/constants'
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { RenderCommand } from '../Renderer/Renderer.ts'
 import * as AboutStates from '../AboutStates/AboutStates.ts'
 import * as ApplyRender from '../ApplyRender/ApplyRender.ts'
 import * as Diff from '../Diff/Diff.ts'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 export const doRender = async (uid: number, _diffResult: readonly number[]): Promise<readonly RenderCommand[]> => {
   const { oldState, scheduledState } = AboutStates.get(uid)
