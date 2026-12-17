@@ -1,9 +1,13 @@
-import { beforeAll, expect, test } from '@jest/globals'
+import { beforeAll, beforeEach, expect, test } from '@jest/globals'
 import { FileSystemWorker, RendererWorker } from '@lvce-editor/rpc-registry'
 import type { AboutState } from '../src/parts/AboutState/AboutState.ts'
 import * as AboutFocusId from '../src/parts/AboutFocusId/AboutFocusId.ts'
 import * as AboutStates from '../src/parts/AboutStates/AboutStates.ts'
 import * as LoadContent2 from '../src/parts/LoadContent2/LoadContent2.ts'
+
+beforeEach(() => {
+  AboutStates.clear()
+})
 
 beforeAll(() => {
   Object.defineProperty(globalThis, 'navigator', {

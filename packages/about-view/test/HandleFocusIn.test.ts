@@ -1,9 +1,13 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { AboutState } from '../src/parts/AboutState/AboutState.ts'
 import * as AboutFocusId from '../src/parts/AboutFocusId/AboutFocusId.ts'
 import * as AboutStates from '../src/parts/AboutStates/AboutStates.ts'
 import * as HandleFocusIn from '../src/parts/HandleFocusIn/HandleFocusIn.ts'
+
+beforeEach(() => {
+  AboutStates.clear()
+})
 
 const runHandleFocusIn = async (state: AboutState): Promise<AboutState> => {
   const { uid } = state
