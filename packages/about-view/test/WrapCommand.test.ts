@@ -1,7 +1,11 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import type { AboutState } from '../src/parts/AboutState/AboutState.ts'
 import * as AboutStates from '../src/parts/AboutStates/AboutStates.ts'
 import { wrapCommand } from '../src/parts/AboutStates/AboutStates.ts'
+
+beforeEach(() => {
+  AboutStates.clear()
+})
 
 const createState = (uid: number): AboutState => ({
   focusId: 0,
