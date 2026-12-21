@@ -56,14 +56,14 @@ test('loadContent2 loads metadata from config.json', async () => {
 
   const newState = await runLoadContent()
 
-  expect(newState).toEqual({
+  expect(newState).toStrictEqual({
     focusId: AboutFocusId.Ok,
     lines: ['Version: 1.2.3', 'Commit: abc123', 'Date: Invalid Date: config-date', 'Browser: Test'],
     productName: 'Configured Editor',
     uid: 1,
   })
-  expect(mockRendererRpc.invocations).toEqual([['PlatformPaths.getConfigJsonPath']])
-  expect(mockFileSystemRpc.invocations).toEqual([['FileSystem.readFile', 'config.json']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['PlatformPaths.getConfigJsonPath']])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([['FileSystem.readFile', 'config.json']])
 })
 
 test('loadContent2 does not fall back to hardcoded metadata', async () => {
@@ -76,14 +76,14 @@ test('loadContent2 does not fall back to hardcoded metadata', async () => {
 
   const newState = await runLoadContent()
 
-  expect(newState).toEqual({
+  expect(newState).toStrictEqual({
     focusId: AboutFocusId.Ok,
     lines: ['Version: ', 'Commit: ', 'Date: unknown', 'Browser: Test'],
     productName: '',
     uid: 1,
   })
-  expect(mockRendererRpc.invocations).toEqual([['PlatformPaths.getConfigJsonPath']])
-  expect(mockFileSystemRpc.invocations).toEqual([['FileSystem.readFile', 'config.json']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['PlatformPaths.getConfigJsonPath']])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([['FileSystem.readFile', 'config.json']])
 })
 
 test('loadContent2 rejects invalid config.json', async () => {
@@ -97,15 +97,15 @@ test('loadContent2 rejects invalid config.json', async () => {
   AboutStates.set(oldState.uid, oldState, oldState)
   const command = AboutStates.wrapAsyncCommand(LoadContent2.loadContent2)
   await expect(command(oldState.uid)).rejects.toThrow(SyntaxError)
-  expect(mockRendererRpc.invocations).toEqual([['PlatformPaths.getConfigJsonPath']])
-  expect(mockFileSystemRpc.invocations).toEqual([['FileSystem.readFile', 'config.json']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['PlatformPaths.getConfigJsonPath']])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([['FileSystem.readFile', 'config.json']])
 })
 
 test('loadContent2 accepts explicit stable display content without reading config', async () => {
   AboutStates.set(oldState.uid, oldState, oldState)
   const command = AboutStates.wrapAsyncCommand(LoadContent2.loadContent2)
   await command(oldState.uid, { lines: ['Version: 1.0.0', 'Browser: Test Browser'], productName: 'Lvce Editor - OSS' })
-  expect(AboutStates.get(oldState.uid).newState).toEqual({
+  expect(AboutStates.get(oldState.uid).newState).toStrictEqual({
     focusId: AboutFocusId.Ok,
     lines: ['Version: 1.0.0', 'Browser: Test Browser'],
     productName: 'Lvce Editor - OSS',

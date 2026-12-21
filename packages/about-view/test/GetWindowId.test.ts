@@ -9,7 +9,7 @@ test('getWindowId - calls RendererWorker.invoke with correct arguments', async (
     },
   })
   const result = await GetWindowId.getWindowId()
-  expect(mockRpc.invocations).toEqual([['GetWindowId.getWindowId']])
+  expect(mockRpc.invocations).toStrictEqual([['GetWindowId.getWindowId']])
   expect(result).toBe(1)
 })
 

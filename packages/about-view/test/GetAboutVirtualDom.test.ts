@@ -22,7 +22,7 @@ test('formatDate - 1 millisecond ago', () => {
   const okMessage = 'Ok'
   const copyMessage = 'Copy'
   const infoMessage = 'Info'
-  expect(GetAboutVirtualDom.getAboutVirtualDom(productName, lines, closeMessage, okMessage, copyMessage, infoMessage)).toEqual([
+  expect(GetAboutVirtualDom.getAboutVirtualDom(productName, lines, closeMessage, okMessage, copyMessage, infoMessage)).toStrictEqual([
     {
       childCount: 1,
       className: 'Viewlet About',

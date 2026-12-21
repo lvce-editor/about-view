@@ -3,7 +3,7 @@ import * as GetAboutContentVirtualDom from '../src/parts/GetAboutContentVirtualD
 
 test('formatDate - 1 millisecond ago', () => {
   const lines = ['Date: today', 'Commit: abc']
-  expect(GetAboutContentVirtualDom.getAboutContentVirtualDom(lines)).toEqual([
+  expect(GetAboutContentVirtualDom.getAboutContentVirtualDom(lines)).toStrictEqual([
     {
       childCount: 3,
       className: 'DialogMessage',

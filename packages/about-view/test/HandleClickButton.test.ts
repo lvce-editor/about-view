@@ -19,7 +19,7 @@ test('handleClickButton - ok', async () => {
     },
   })
   const newState = await HandleClickButton.handleClickButton(state, InputName.Ok)
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', 'About']])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 'About']])
   expect(newState).toBe(state)
 })
 
@@ -38,7 +38,7 @@ test('handleClickButton - close', async () => {
     },
   })
   const newState = await HandleClickButton.handleClickButton(state, InputName.Close)
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', 'About']])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 'About']])
   expect(newState).toBe(state)
 })
 
@@ -65,7 +65,7 @@ test('handleClickButton - copy', async () => {
     },
   })
   const newState = await HandleClickButton.handleClickButton(state, InputName.Copy)
-  expect(calls).toEqual([
+  expect(calls).toStrictEqual([
     { args: ['Version: 1.0.0'], method: 'ClipBoard.writeText' },
     { args: ['About'], method: 'Viewlet.closeWidget' },
   ])

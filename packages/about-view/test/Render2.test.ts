@@ -26,7 +26,7 @@ test('render - no changes', async () => {
   }
   AboutStates.set(uid, oldState, newState)
   const diffResult = Diff2.diff2(uid)
-  await expect(Render2.doRender(uid, diffResult)).resolves.toEqual([])
+  await expect(Render2.doRender(uid, diffResult)).resolves.toStrictEqual([])
 })
 
 test('render - content changed', async () => {
@@ -42,7 +42,7 @@ test('render - content changed', async () => {
   }
   AboutStates.set(uid, oldState, newState)
   const diffResult = Diff2.diff2(uid)
-  await expect(Render2.doRender(uid, diffResult)).resolves.toEqual([
+  await expect(Render2.doRender(uid, diffResult)).resolves.toStrictEqual([
     [
       'Viewlet.setDom2',
       uid,
@@ -69,7 +69,7 @@ test('render - focus changed', async () => {
   AboutStates.set(uid, oldState, newState)
   const diffResult = Diff2.diff2(uid)
 
-  await expect(Render2.doRender(uid, diffResult)).resolves.toEqual([
+  await expect(Render2.doRender(uid, diffResult)).resolves.toStrictEqual([
     ['Viewlet.focusSelector', uid, '[name="Copy"]'],
     ['Viewlet.setFocusContext', uid, 4],
   ])
@@ -84,16 +84,16 @@ test('render - focus changes after the diff was calculated', async () => {
   }
   AboutStates.set(uid, state, state)
   const diffResult = Diff2.diff2(uid)
-  expect(diffResult).toEqual([])
+  expect(diffResult).toStrictEqual([])
 
   const focusNext = AboutStates.wrapCommand(FocusNext.focusNext)
   await focusNext(uid)
 
-  await expect(Render2.doRender(uid, diffResult)).resolves.toEqual([
+  await expect(Render2.doRender(uid, diffResult)).resolves.toStrictEqual([
     ['Viewlet.focusSelector', uid, '[name="Copy"]'],
     ['Viewlet.setFocusContext', uid, 4],
   ])
-  expect(Diff2.diff2(uid)).toEqual([])
+  expect(Diff2.diff2(uid)).toStrictEqual([])
 })
 
 test('render - both content and focus changed', async () => {
@@ -113,7 +113,7 @@ test('render - both content and focus changed', async () => {
   }
   AboutStates.set(uid, oldState, newState)
   const diffResult = Diff2.diff2(uid)
-  await expect(Render2.doRender(uid, diffResult)).resolves.toEqual([
+  await expect(Render2.doRender(uid, diffResult)).resolves.toStrictEqual([
     ['Viewlet.setFocusContext', uid, 4],
     ['Viewlet.commitPending', uid, 17],
   ])

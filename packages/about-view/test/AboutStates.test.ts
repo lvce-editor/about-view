@@ -24,7 +24,7 @@ test('set and get state', () => {
   AboutStates.set(uid, oldState, newState)
   const result = AboutStates.get(uid)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     newState,
     oldState,
     scheduledState: newState,
@@ -50,5 +50,5 @@ test('getKeys returns all state keys', () => {
   AboutStates.set(uid2, state, state)
 
   const keys = AboutStates.getKeys()
-  expect(keys).toEqual([uid1, uid2])
+  expect(keys).toStrictEqual([uid1, uid2])
 })

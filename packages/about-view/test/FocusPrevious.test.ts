@@ -10,7 +10,7 @@ test('focusPrevious - from Ok to Copy', () => {
     productName: 'Test Product',
     uid: 1,
   }
-  expect(FocusPrevious.focusPrevious(state)).toEqual({
+  expect(FocusPrevious.focusPrevious(state)).toStrictEqual({
     focusId: AboutFocusId.Copy,
     lines: [],
     productName: 'Test Product',
@@ -26,7 +26,7 @@ test('focusPrevious - from Copy to Ok', () => {
     productName: 'Test Product',
     uid: 1,
   }
-  expect(FocusPrevious.focusPrevious(state)).toEqual({
+  expect(FocusPrevious.focusPrevious(state)).toStrictEqual({
     focusId: AboutFocusId.Ok,
     lines: [],
     productName: 'Test Product',
@@ -41,7 +41,7 @@ test('focusPrevious - from None stays None', () => {
     productName: 'Test Product',
     uid: 1,
   }
-  expect(FocusPrevious.focusPrevious(state)).toEqual({
+  expect(FocusPrevious.focusPrevious(state)).toStrictEqual({
     focusId: AboutFocusId.None,
     lines: [],
     productName: 'Test Product',

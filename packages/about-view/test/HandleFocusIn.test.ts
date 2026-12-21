@@ -33,7 +33,7 @@ test('handleFocusIn - when focusId exists', async () => {
   })
   const newState = await runHandleFocusIn(state)
   expect(newState).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Focus.setFocus', 4]])
+  expect(mockRpc.invocations).toStrictEqual([['Focus.setFocus', 4]])
 })
 
 test('handleFocusIn - when focusId is None', async () => {
@@ -51,11 +51,11 @@ test('handleFocusIn - when focusId is None', async () => {
     },
   })
   const newState = await runHandleFocusIn(state)
-  expect(newState).toEqual({
+  expect(newState).toStrictEqual({
     ...state,
     focusId: AboutFocusId.Ok,
   })
-  expect(mockRpc.invocations).toEqual([['Focus.setFocus', 4]])
+  expect(mockRpc.invocations).toStrictEqual([['Focus.setFocus', 4]])
 })
 
 test('handleFocusIn - when focusId is Copy', async () => {
@@ -74,7 +74,7 @@ test('handleFocusIn - when focusId is Copy', async () => {
   })
   const newState = await runHandleFocusIn(state)
   expect(newState).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Focus.setFocus', 4]])
+  expect(mockRpc.invocations).toStrictEqual([['Focus.setFocus', 4]])
 })
 
 test('handleFocusIn preserves state updates made while the command is awaiting', async () => {
@@ -106,9 +106,9 @@ test('handleFocusIn preserves state updates made while the command is awaiting',
   resolveFocus()
   await pendingCommand
 
-  expect(AboutStates.get(uid).newState).toEqual({
+  expect(AboutStates.get(uid).newState).toStrictEqual({
     ...concurrentState,
     focusId: AboutFocusId.Ok,
   })
-  expect(mockRpc.invocations).toEqual([['Focus.setFocus', 4]])
+  expect(mockRpc.invocations).toStrictEqual([['Focus.setFocus', 4]])
 })

@@ -10,5 +10,5 @@ test('getConfigJsonPath', async () => {
   })
 
   expect(await GetConfigJsonPath.getConfigJsonPath()).toBe('config.json')
-  expect(mockRpc.invocations).toEqual([['PlatformPaths.getConfigJsonPath']])
+  expect(mockRpc.invocations).toStrictEqual([['PlatformPaths.getConfigJsonPath']])
 })
