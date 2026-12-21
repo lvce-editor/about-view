@@ -2,7 +2,7 @@ import { expect, test } from '@jest/globals'
 import * as GetKeyBindings from '../src/parts/GetKeyBindings/GetKeyBindings.ts'
 
 test('getKeyBindings', () => {
-  expect(GetKeyBindings.getKeyBindings()).toEqual([
+  expect(GetKeyBindings.getKeyBindings()).toStrictEqual([
     {
       command: 'About.handleClickClose',
       key: 8,

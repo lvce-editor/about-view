@@ -4,7 +4,7 @@ import * as RenderEventListeners from '../src/parts/RenderEventListeners/RenderE
 
 test('renderEventListeners', () => {
   const eventListeners = RenderEventListeners.renderEventListeners()
-  expect(eventListeners).toEqual([
+  expect(eventListeners).toStrictEqual([
     {
       name: DomEventListenersFunctions.HandleClickButton,
       params: ['handleClickButton', 'event.target.name'],

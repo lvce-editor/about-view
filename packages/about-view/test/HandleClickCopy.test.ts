@@ -26,7 +26,7 @@ test('handleClickCopy', async () => {
     },
   })
   const newState = await HandleClickCopy.handleClickCopy(state)
-  expect(calls).toEqual([
+  expect(calls).toStrictEqual([
     { args: ['Version: 1.0.0\nCommit: abc'], method: 'ClipBoard.writeText' },
     { args: ['About'], method: 'Viewlet.closeWidget' },
   ])

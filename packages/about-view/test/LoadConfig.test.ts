@@ -25,14 +25,14 @@ test('loadConfig', async () => {
   })
   const config = await LoadConfig.loadConfig()
 
-  expect(config).toEqual({
+  expect(config).toStrictEqual({
     commit: 'abc123',
     date: '2024-01-01T00:00:00.000Z',
     productName: 'Test Editor',
     version: '1.2.3',
   })
-  expect(mockRendererRpc.invocations).toEqual([['PlatformPaths.getConfigJsonPath']])
-  expect(mockFileSystemRpc.invocations).toEqual([['FileSystem.readFile', 'config.json']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['PlatformPaths.getConfigJsonPath']])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([['FileSystem.readFile', 'config.json']])
 })
 
 test('loadConfig - missing values', async () => {
@@ -45,12 +45,12 @@ test('loadConfig - missing values', async () => {
 
   const config = await LoadConfig.loadConfig()
 
-  expect(config).toEqual({
+  expect(config).toStrictEqual({
     commit: '',
     date: '',
     productName: '',
     version: '',
   })
-  expect(mockRendererRpc.invocations).toEqual([['PlatformPaths.getConfigJsonPath']])
-  expect(mockFileSystemRpc.invocations).toEqual([['FileSystem.readFile', 'config.json']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['PlatformPaths.getConfigJsonPath']])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([['FileSystem.readFile', 'config.json']])
 })

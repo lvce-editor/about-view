@@ -29,7 +29,7 @@ test('wrapCommand should update state when function returns new state', async ()
   await wrapped(uid)
 
   const { newState: currentState } = AboutStates.get(uid)
-  expect(currentState).toEqual(newState)
+  expect(currentState).toStrictEqual(newState)
 })
 
 const fn2 = async (state: AboutState): Promise<AboutState> => state
@@ -44,5 +44,5 @@ test('wrapCommand should not update state when function returns same state', asy
   await wrapped(uid)
 
   const { newState: currentState } = AboutStates.get(uid)
-  expect(currentState).toEqual(state)
+  expect(currentState).toStrictEqual(state)
 })

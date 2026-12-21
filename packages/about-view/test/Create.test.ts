@@ -11,7 +11,7 @@ test('create initializes state with default values', () => {
   Create.create(uid)
   const result = AboutStates.get(uid)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     newState: {
       focusId: 0,
       lines: [],

@@ -67,8 +67,8 @@ test('showAboutElectron - clicks ok button', async () => {
 
   await ShowAboutElectron.showAboutElectron()
 
-  expect(mockDialogRpc.invocations).toEqual([['ElectronDialog.showMessageBox', expectedOptions]])
-  expect(mockFileRpc.invocations).toEqual([['FileSystem.readFile', 'config.json']])
+  expect(mockDialogRpc.invocations).toStrictEqual([['ElectronDialog.showMessageBox', expectedOptions]])
+  expect(mockFileRpc.invocations).toStrictEqual([['FileSystem.readFile', 'config.json']])
   expect(mockRendererRpc.invocations.some((invocation: readonly unknown[]) => invocation[0] === 'ClipBoard.writeText')).toBe(false)
 })
 
@@ -79,9 +79,9 @@ test('showAboutElectron - clicks copy button', async () => {
 
   await ShowAboutElectron.showAboutElectron()
 
-  expect(mockDialogRpc.invocations).toEqual([['ElectronDialog.showMessageBox', expectedOptions]])
-  expect(mockFileRpc.invocations).toEqual([['FileSystem.readFile', 'config.json']])
-  expect(mockRendererRpc.invocations.find((invocation: readonly unknown[]) => invocation[0] === 'ClipBoard.writeText')).toEqual([
+  expect(mockDialogRpc.invocations).toStrictEqual([['ElectronDialog.showMessageBox', expectedOptions]])
+  expect(mockFileRpc.invocations).toStrictEqual([['FileSystem.readFile', 'config.json']])
+  expect(mockRendererRpc.invocations.find((invocation: readonly unknown[]) => invocation[0] === 'ClipBoard.writeText')).toStrictEqual([
     'ClipBoard.writeText',
     detail,
   ])

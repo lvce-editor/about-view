@@ -17,5 +17,5 @@ test('getDetailStringWeb', () => {
     productName: 'Test Editor',
     version: '1.2.3',
   }
-  expect(GetAboutDetailStringWeb.getDetailStringWeb(config)).toEqual(['Version: 1.2.3', 'Commit: abc123', 'Date: unknown', 'Browser: Test'])
+  expect(GetAboutDetailStringWeb.getDetailStringWeb(config)).toStrictEqual(['Version: 1.2.3', 'Commit: abc123', 'Date: unknown', 'Browser: Test'])
 })

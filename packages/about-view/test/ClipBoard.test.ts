@@ -7,7 +7,7 @@ test('writeText - calls RendererWorker.invoke with correct arguments', async () 
     'ClipBoard.writeText'() {},
   })
   await ClipBoard.writeText('test text')
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'test text']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'test text']])
 })
 
 test('writeText - handles empty string', async () => {
@@ -16,7 +16,7 @@ test('writeText - handles empty string', async () => {
   })
 
   await ClipBoard.writeText('')
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', '']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', '']])
 })
 
 test('writeText - handles long text', async () => {
@@ -25,5 +25,5 @@ test('writeText - handles long text', async () => {
     'ClipBoard.writeText'() {},
   })
   await ClipBoard.writeText(longText)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', longText]])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', longText]])
 })

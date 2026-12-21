@@ -19,5 +19,5 @@ test('renderFocusContext returns correct array', () => {
 
   const result = renderFocusContext(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setFocusContext', 42, WhenExpression.FocusAbout])
+  expect(result).toStrictEqual(['Viewlet.setFocusContext', 42, WhenExpression.FocusAbout])
 })

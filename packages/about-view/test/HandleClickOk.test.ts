@@ -18,7 +18,7 @@ test('handleClickOk', async () => {
     },
   })
   const newState = await HandleClickOk.handleClickOk(state)
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', 'About']])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 'About']])
   expect(newState).toBe(state)
 })
 
