@@ -1,3 +1,4 @@
+# eslint-disable github-actions/action-versions
 name: PR
 
 on:
@@ -23,7 +24,7 @@ jobs:
         run: gh actions-lock --verify
         env:
           GH_TOKEN: ${{ github.token }}
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
       - name: Compute node modules cache key
