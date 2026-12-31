@@ -7,6 +7,7 @@ import * as InputName from '../src/parts/InputName/InputName.ts'
 test('handleClickButton - ok', async () => {
   const state: AboutState = {
     focusId: 1,
+    isError: false,
     lines: ['Version: 1.0.0'],
     productName: 'Test Editor',
     uid: 1,
@@ -26,6 +27,7 @@ test('handleClickButton - ok', async () => {
 test('handleClickButton - close', async () => {
   const state: AboutState = {
     focusId: 1,
+    isError: false,
     lines: ['Version: 1.0.0'],
     productName: 'Test Editor',
     uid: 1,
@@ -45,6 +47,7 @@ test('handleClickButton - close', async () => {
 test('handleClickButton - copy', async () => {
   const state: AboutState = {
     focusId: 1,
+    isError: false,
     lines: ['Version: 1.0.0'],
     productName: 'Test Editor',
     uid: 1,
@@ -75,6 +78,7 @@ test('handleClickButton - copy', async () => {
 test('handleClickButton - error', async () => {
   const state: AboutState = {
     focusId: 1,
+    isError: false,
     lines: ['Version: 1.0.0'],
     productName: 'Test Editor',
     uid: 1,

@@ -36,3 +36,11 @@ export const close = (): string => {
 export const closeDialog = (): string => {
   return I18nString.i18nString(UiStrings.CloseDialog)
 }
+
+export const error = (): string => {
+  return I18nString.i18nString(UiStrings.Error)
+}
+
+export const loadError = (): string => {
+  return I18nString.i18nString(UiStrings.LoadError)
+}

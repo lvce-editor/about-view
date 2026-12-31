@@ -6,6 +6,7 @@ import * as HandleClickOk from '../src/parts/HandleClickOk/HandleClickOk.ts'
 test('handleClickOk', async () => {
   const state: AboutState = {
     focusId: 1,
+    isError: false,
     lines: ['Version: 1.0.0'],
     productName: 'Test Editor',
     uid: 1,
@@ -25,6 +26,7 @@ test('handleClickOk', async () => {
 test('handleClickOk - error', async () => {
   const state: AboutState = {
     focusId: 1,
+    isError: false,
     lines: ['Version: 1.0.0'],
     productName: 'Test Editor',
     uid: 1,

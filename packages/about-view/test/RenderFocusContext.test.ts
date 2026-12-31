@@ -6,12 +6,14 @@ import * as WhenExpression from '../src/parts/WhenExpression/WhenExpression.ts'
 test('renderFocusContext returns correct array', () => {
   const oldState: AboutState = {
     focusId: 0,
+    isError: false,
     lines: [],
     productName: 'test',
     uid: 0,
   }
   const newState: AboutState = {
     focusId: 0,
+    isError: false,
     lines: [],
     productName: 'test',
     uid: 42,

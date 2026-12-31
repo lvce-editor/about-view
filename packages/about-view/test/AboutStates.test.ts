@@ -10,12 +10,14 @@ test('set and get state', () => {
   const uid = 1
   const oldState: AboutState = {
     focusId: 0,
+    isError: false,
     lines: ['line 1', 'line 2'],
     productName: 'Test App',
     uid: 1,
   }
   const newState: AboutState = {
     focusId: 1,
+    isError: false,
     lines: ['line 1', 'line 2', 'line 3'],
     productName: 'Test App',
     uid: 1,
@@ -41,6 +43,7 @@ test('getKeys returns all state keys', () => {
   const uid2 = 2
   const state: AboutState = {
     focusId: 0,
+    isError: false,
     lines: ['line 1'],
     productName: 'Test App',
     uid: 1,

@@ -17,6 +17,7 @@ const uid = 1
 test('render - no changes', async () => {
   const oldState: AboutState = {
     focusId: AboutFocusId.Ok,
+    isError: false,
     lines: ['Version: 1.0.0'],
     productName: 'Test Editor',
     uid,
@@ -32,6 +33,7 @@ test('render - no changes', async () => {
 test('render - content changed', async () => {
   const oldState: AboutState = {
     focusId: AboutFocusId.Ok,
+    isError: false,
     lines: ['Version: 1.0.0'],
     productName: 'Test Editor',
     uid,
@@ -58,6 +60,7 @@ test('render - content changed', async () => {
 test('render - focus changed', async () => {
   const oldState: AboutState = {
     focusId: AboutFocusId.Ok,
+    isError: false,
     lines: ['Version: 1.0.0'],
     productName: 'Test Editor',
     uid,
@@ -65,6 +68,7 @@ test('render - focus changed', async () => {
   const newState: AboutState = {
     ...oldState,
     focusId: AboutFocusId.Copy,
+    isError: false,
   }
   AboutStates.set(uid, oldState, newState)
   const diffResult = Diff2.diff2(uid)
@@ -78,6 +82,7 @@ test('render - focus changed', async () => {
 test('render - focus changes after the diff was calculated', async () => {
   const state: AboutState = {
     focusId: AboutFocusId.Ok,
+    isError: false,
     lines: ['Version: 1.0.0'],
     productName: 'Test Editor',
     uid,
@@ -101,12 +106,14 @@ test('render - both content and focus changed', async () => {
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const oldState: AboutState = {
     focusId: AboutFocusId.Ok,
+    isError: false,
     lines: ['Version: 1.0.0'],
     productName: 'Test Editor',
     uid,
   }
   const newState: AboutState = {
     focusId: AboutFocusId.Copy,
+    isError: false,
     lines: ['Version: 2.0.0'],
     productName: 'Test Editor 2',
     uid: 1,

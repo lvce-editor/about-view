@@ -20,6 +20,13 @@ const infoIconClassName = MergeClassNames.mergeClassNames(
   ClassNames.MaskIconInfo,
 )
 
+const errorIconClassName = MergeClassNames.mergeClassNames(
+  ClassNames.DialogIcon,
+  ClassNames.DialogErrorIcon,
+  ClassNames.MaskIcon,
+  ClassNames.MaskIconError,
+)
+
 const dialogToolBarRow: VirtualDomNode = {
   childCount: 1,
   className: ClassNames.DialogToolBarRow,
@@ -64,6 +71,7 @@ export const getDialogVirtualDom = (
   okMessage: string,
   copyMessage: string,
   productName: string,
+  isError: boolean,
 ): readonly VirtualDomNode[] => {
   const dom = [
     {
@@ -89,7 +97,7 @@ export const getDialogVirtualDom = (
     {
       ariaLabel: infoMessage,
       childCount: 0,
-      className: infoIconClassName,
+      className: isError ? errorIconClassName : infoIconClassName,
       id: Ids.DialogIcon,
       type: VirtualDomElements.Div,
     },

@@ -11,6 +11,7 @@ test('dispose', () => {
   const uid = 1
   const state: AboutState = {
     focusId: 0,
+    isError: false,
     lines: ['test'],
     productName: 'Test',
     uid: 1,

@@ -6,6 +6,7 @@ import * as HandleClickCopy from '../src/parts/HandleClickCopy/HandleClickCopy.t
 test('handleClickCopy', async () => {
   const state: AboutState = {
     focusId: 1,
+    isError: false,
     lines: ['Version: 1.0.0', 'Commit: abc'],
     productName: 'Test Editor',
     uid: 1,
@@ -36,6 +37,7 @@ test('handleClickCopy', async () => {
 test('handleClickCopy - error', async () => {
   const state: AboutState = {
     focusId: 1,
+    isError: false,
     lines: ['Version: 1.0.0', 'Commit: abc'],
     productName: 'Test Editor',
     uid: 1,
