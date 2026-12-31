@@ -6,14 +6,14 @@ export const createViewModel = (state: AboutState): ViewModel => {
   const okMessage = AboutStrings.ok()
   const copyMessage = AboutStrings.copy()
   const closeMessage = AboutStrings.closeDialog()
-  const infoMessage = AboutStrings.info()
-  const { lines, productName } = state
+  const { isError, lines, productName } = state
   return {
     closeMessage,
     copyMessage,
-    infoMessage,
+    infoMessage: isError ? AboutStrings.error() : AboutStrings.info(),
+    isError,
     lines,
     okMessage,
-    productName,
+    productName: isError ? AboutStrings.loadError() : productName,
   }
 }

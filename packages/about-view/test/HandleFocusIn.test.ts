@@ -20,6 +20,7 @@ const runHandleFocusIn = async (state: AboutState): Promise<AboutState> => {
 test('handleFocusIn - when focusId exists', async () => {
   const state: AboutState = {
     focusId: AboutFocusId.Ok,
+    isError: false,
     lines: ['Version: 1.0.0', 'Commit: abc'],
     productName: 'Test Editor',
     uid: 1,
@@ -39,6 +40,7 @@ test('handleFocusIn - when focusId exists', async () => {
 test('handleFocusIn - when focusId is None', async () => {
   const state: AboutState = {
     focusId: AboutFocusId.None,
+    isError: false,
     lines: ['Version: 1.0.0', 'Commit: abc'],
     productName: 'Test Editor',
     uid: 1,
@@ -54,6 +56,7 @@ test('handleFocusIn - when focusId is None', async () => {
   expect(newState).toStrictEqual({
     ...state,
     focusId: AboutFocusId.Ok,
+    isError: false,
   })
   expect(mockRpc.invocations).toStrictEqual([['Focus.setFocus', 4]])
 })
@@ -61,6 +64,7 @@ test('handleFocusIn - when focusId is None', async () => {
 test('handleFocusIn - when focusId is Copy', async () => {
   const state: AboutState = {
     focusId: AboutFocusId.Copy,
+    isError: false,
     lines: ['Version: 1.0.0', 'Commit: abc'],
     productName: 'Test Editor',
     uid: 1,
@@ -80,6 +84,7 @@ test('handleFocusIn - when focusId is Copy', async () => {
 test('handleFocusIn preserves state updates made while the command is awaiting', async () => {
   const state: AboutState = {
     focusId: AboutFocusId.None,
+    isError: false,
     lines: ['old'],
     productName: 'Test Editor',
     uid: 1,
@@ -109,6 +114,7 @@ test('handleFocusIn preserves state updates made while the command is awaiting',
   expect(AboutStates.get(uid).newState).toStrictEqual({
     ...concurrentState,
     focusId: AboutFocusId.Ok,
+    isError: false,
   })
   expect(mockRpc.invocations).toStrictEqual([['Focus.setFocus', 4]])
 })

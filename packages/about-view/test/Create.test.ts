@@ -14,18 +14,21 @@ test('create initializes state with default values', () => {
   expect(result).toStrictEqual({
     newState: {
       focusId: 0,
+      isError: false,
       lines: [],
       productName: '',
       uid: 123,
     },
     oldState: {
       focusId: 0,
+      isError: false,
       lines: [],
       productName: '',
       uid: 123,
     },
     scheduledState: {
       focusId: 0,
+      isError: false,
       lines: [],
       productName: '',
       uid: 123,

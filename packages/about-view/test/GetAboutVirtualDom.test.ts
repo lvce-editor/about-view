@@ -22,7 +22,7 @@ test('formatDate - 1 millisecond ago', () => {
   const okMessage = 'Ok'
   const copyMessage = 'Copy'
   const infoMessage = 'Info'
-  expect(GetAboutVirtualDom.getAboutVirtualDom(productName, lines, closeMessage, okMessage, copyMessage, infoMessage)).toStrictEqual([
+  expect(GetAboutVirtualDom.getAboutVirtualDom(productName, lines, closeMessage, okMessage, copyMessage, infoMessage, false)).toStrictEqual([
     {
       childCount: 1,
       className: 'Viewlet About',
@@ -151,4 +151,17 @@ test('formatDate - 1 millisecond ago', () => {
       type: 12,
     },
   ])
+})
+
+test('getAboutVirtualDom - uses the error icon and keeps the dialog structure when isError is true', () => {
+  const dom = GetAboutVirtualDom.getAboutVirtualDom('', ['Could not read config.json'], 'Close Dialog', 'Ok', 'Copy', 'Error', true)
+  const icon = dom.find((node) => node.id === 'DialogIcon')
+  expect(icon).toStrictEqual({
+    ariaLabel: 'Error',
+    childCount: 0,
+    className: 'DialogIcon DialogErrorIcon MaskIcon MaskIconError',
+    id: 'DialogIcon',
+    type: 4,
+  })
+  expect(dom).toContainEqual(expect.objectContaining({ childCount: 1, className: 'DialogMessage', type: 4 }))
 })

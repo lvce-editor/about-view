@@ -20,7 +20,8 @@ export const getAboutVirtualDom = (
   okMessage: string,
   copyMessage: string,
   infoMessage: string,
+  isError: boolean,
 ): readonly VirtualDomNode[] => {
   const content = GetAboutContentVirtualDom.getAboutContentVirtualDom(lines)
-  return [about, ...GetDialogVirtualDom.getDialogVirtualDom(content, closeMessage, infoMessage, okMessage, copyMessage, productName)]
+  return [about, ...GetDialogVirtualDom.getDialogVirtualDom(content, closeMessage, infoMessage, okMessage, copyMessage, productName, isError)]
 }

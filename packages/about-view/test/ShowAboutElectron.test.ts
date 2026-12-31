@@ -86,3 +86,32 @@ test('showAboutElectron - clicks copy button', async () => {
     detail,
   ])
 })
+
+test('showAboutElectron - shows an error message box when config.json cannot be read', async () => {
+  using mockFileRpc = FileSystemWorker.registerMockRpc({
+    'FileSystem.readFile'(uri: string): string {
+      expect(uri).toBe('config.json')
+      throw new Error('Bad Request\n    at fake stack frame')
+    },
+  })
+  using mockRendererRpc = registerRendererMock()
+  using mockDialogRpc = registerDialogMock(0)
+
+  await expect(ShowAboutElectron.showAboutElectron()).resolves.toBeUndefined()
+
+  expect(mockDialogRpc.invocations).toStrictEqual([
+    [
+      'ElectronDialog.showMessageBox',
+      {
+        buttons: ['Ok'],
+        detail: 'Bad Request',
+        message: 'Could not load About information',
+        title: 'Could not load About information',
+        type: 'error',
+        windowId: 1,
+      },
+    ],
+  ])
+  expect(mockFileRpc.invocations).toStrictEqual([['FileSystem.readFile', 'config.json']])
+  expect(mockRendererRpc.invocations.some((invocation: readonly unknown[]) => invocation[0] === 'ClipBoard.writeText')).toBe(false)
+})

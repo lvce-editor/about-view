@@ -6,12 +6,14 @@ import * as FocusNext from '../src/parts/FocusNext/FocusNext.ts'
 test('focusNext - from Ok to Copy', () => {
   const state: AboutState = {
     focusId: AboutFocusId.Ok,
+    isError: false,
     lines: [],
     productName: 'Test Product',
     uid: 1,
   }
   expect(FocusNext.focusNext(state)).toStrictEqual({
     focusId: AboutFocusId.Copy,
+    isError: false,
     lines: [],
     productName: 'Test Product',
     uid: 1,
@@ -21,12 +23,14 @@ test('focusNext - from Ok to Copy', () => {
 test('focusNext - from Copy to Ok', () => {
   const state: AboutState = {
     focusId: AboutFocusId.Copy,
+    isError: false,
     lines: [],
     productName: 'Test Product',
     uid: 1,
   }
   expect(FocusNext.focusNext(state)).toStrictEqual({
     focusId: AboutFocusId.Ok,
+    isError: false,
     lines: [],
     productName: 'Test Product',
     uid: 1,
@@ -36,12 +40,14 @@ test('focusNext - from Copy to Ok', () => {
 test('focusNext - from None stays None', () => {
   const state: AboutState = {
     focusId: AboutFocusId.None,
+    isError: false,
     lines: [],
     productName: 'Test Product',
     uid: 1,
   }
   expect(FocusNext.focusNext(state)).toStrictEqual({
     focusId: AboutFocusId.None,
+    isError: false,
     lines: [],
     productName: 'Test Product',
     uid: 1,

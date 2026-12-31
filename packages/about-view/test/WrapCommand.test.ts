@@ -9,6 +9,7 @@ beforeEach(() => {
 
 const createState = (uid: number): AboutState => ({
   focusId: 0,
+  isError: false,
   lines: [],
   productName: 'test',
   uid,

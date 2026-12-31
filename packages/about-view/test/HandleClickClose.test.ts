@@ -6,6 +6,7 @@ import * as HandleClickClose from '../src/parts/HandleClickClose/HandleClickClos
 test('handleClickClose', async () => {
   const state: AboutState = {
     focusId: 1,
+    isError: false,
     lines: ['Version: 1.0.0'],
     productName: 'Test Editor',
     uid: 1,
@@ -25,6 +26,7 @@ test('handleClickClose', async () => {
 test('handleClickClose - error', async () => {
   const state: AboutState = {
     focusId: 1,
+    isError: false,
     lines: ['Version: 1.0.0'],
     productName: 'Test Editor',
     uid: 1,
